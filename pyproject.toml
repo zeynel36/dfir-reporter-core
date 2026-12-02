@@ -26,7 +26,6 @@ dependencies = [
     "PyYAML>=6.0",
     "click>=8.1",
     "rich>=13.0",
-    # 13.0 fixes the image-decoder CVEs 12.x carried (pip-audit, 2026-11-05).
     # Raw .evtx reading without EvtxECmd (Rust core, MIT / Apache-2.0).
     "evtx>=0.8",
 ]
