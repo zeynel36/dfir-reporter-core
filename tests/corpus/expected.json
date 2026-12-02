@@ -1,0 +1,35 @@
+{
+  "_comment": "APPROVED golden-corpus expectations (frozen 2026-06-17 after manual review of counts + sample events; see MAPPING.md for anomaly diagnoses). Do NOT update blindly: if a corpus test fails, first decide regression vs intentional change; only an intentional change updates these numbers together with a CHANGELOG entry. 'kinds' keys are language-independent _finding_kind values, or 'sigma:<rule title>' for standalone Sigma findings.",
+  "engine": {
+    "evtxecmd_version": "1.5.2.0",
+    "sigma_dir": "config/sigma",
+    "language": "en",
+    "converter_sensitive": {
+      "graceful_failure_empty": "built from an EVTX that EvtxECmd 1.5.2.0 cannot parse (0 rows); newer converters parse it, so the 'graceful empty CSV' premise only holds for the baseline converter"
+    }
+  },
+  "fixtures": {
+    "brute_local_4625": {"n_events": 16, "n_real": 2, "kinds": {"brute_attempt": 2}},
+    "brute_ssh_4625": {
+      "n_events": 11, "n_real": 1, "kinds": {"brute_attempt": 1},
+      "note": "EXACTLY AT THRESHOLD: 5 failed logons vs brute_force_threshold=5 (>= comparison). If the threshold value or the >=/> comparison ever changes, THIS fixture breaks first — use it to decide regression vs intentional change quickly."
+    },
+    "log_clear_1102": {"n_events": 112, "n_real": 1, "kinds": {"log_cleared": 1}},
+    "log_clear_104": {"n_events": 1, "n_real": 1, "kinds": {"log_cleared": 1}},
+    "ps_scriptblock_4104": {"n_events": 2, "n_real": 1, "kinds": {"powershell": 1}},
+    "ps_download_4104": {"n_events": 3, "n_real": 1, "kinds": {"powershell": 1}},
+    "schtask_4698_4699": {"n_events": 2, "n_real": 1, "kinds": {"scheduled_task": 1}},
+    "schtask_temp": {"n_events": 2, "n_real": 1, "kinds": {"scheduled_task": 1}},
+    "svc_7045_tchopper": {"n_events": 733, "n_real": 1, "kinds": {"service": 1}},
+    "svc_remote_7045": {"n_events": 3, "n_real": 1, "kinds": {"service": 1}},
+    "acct_admin_4720": {"n_events": 1, "n_real": 1, "kinds": {"sigma:Local User Account Created": 1}},
+    "acct_fortinet_4720": {"n_events": 3, "n_real": 2, "kinds": {"scheduled_task": 1, "sigma:Local User Account Created": 1}},
+    "defender_atomic": {"n_events": 11, "n_real": 1, "kinds": {"defender": 1}},
+    "acct_group_4732": {
+      "n_events": 3, "n_real": 1, "kinds": {"account_group": 1},
+      "note": "Re-baselined 2026-10-29 (intentional): detect_privileged_group_add now reports the 2 privileged adds (Administrators, Backup Operators) of an existing account; the Users add is correctly ignored. Previously a known gap (MAPPING.md diagnosis b)."
+    },
+    "share_5142": {"n_events": 4, "n_real": 1, "kinds": {"other": 1}},
+    "graceful_failure_empty": {"n_events": 0, "n_real": 0, "kinds": {}}
+  }
+}

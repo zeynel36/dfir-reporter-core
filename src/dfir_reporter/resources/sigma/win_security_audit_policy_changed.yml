@@ -1,0 +1,26 @@
+title: System Audit Policy Changed
+title_tr: Sistem denetim ilkesi değiştirildi
+id: c9491296-a526-5a3a-9f44-46723b5b8782
+status: experimental
+description: >
+  The audit policy was changed (4719). Attackers switch off auditing of logons or process creation before acting so that later steps leave no events.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.defense_evasion
+  - attack.t1562.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4719
+  filter_computer:
+    # Applied by the computer account: Group Policy / DC promotion setting the
+    # audit policy. A person changing it (auditpol, secpol) is not filtered;
+    # auditpol /clear and /set ... disable are also caught on the command line.
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_computer
+falsepositives:
+  - Group Policy refresh after a planned audit-policy change
+level: medium

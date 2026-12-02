@@ -1,0 +1,6 @@
+"Timestamp","RuleTitle","Level","Computer","Channel","EventID","RecordID","Details","ExtraFieldInfo","MitreTactics","MitreTags","OtherTags","RuleFile","EvtxFile"
+"2026-01-10 12:00:00.000 +03:00","Security Log Cleared","high","WS01.acme.local","Sec","1102","1003","User: ACME\jdoe","","Evas","T1070.001","","win_security_audit_log_cleared.yml","C:\cases\Security.evtx"
+"2026-01-10 10:15:00.000 +00:00","Mimikatz Use","crit","WS02","Sec","4688","5001","Cmdline: mimikatz.exe sekurlsa::logonpasswords ¦ User: ACME\admin ¦ Proc: C:\Users\Public\m.exe","","CredAccess","T1003.001 ¦ T1003","","proc_creation_win_hktl_mimikatz.yml","Security.evtx"
+"2026-01-10 10:16:00.000 +00:00","Mimikatz Use","crit","WS02","Sec","4688","5002","Cmdline: mimikatz.exe lsadump::sam ¦ User: ACME\admin","","CredAccess","T1003.001","","proc_creation_win_hktl_mimikatz.yml","Security.evtx"
+"2026-01-10 10:20:00.000 +00:00","Logon (Network)","info","WS02","Sec","4624","5003","Type: 3 ¦ TgtUser: admin ¦ SrcIP: 10.0.0.5","","","","","Logon_Network.yml","Security.evtx"
+"not a time","Broken Row","high","WS02","Sec","4688","5004","","","","","","x.yml","Security.evtx"

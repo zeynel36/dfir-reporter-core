@@ -1,0 +1,43 @@
+title: Run Key Set to a Script Host or User-Writable Path
+title_tr: Run anahtarına betik yorumlayıcı veya kullanıcı yazılabilir yol yazıldı
+id: 3df9b391-93e1-5411-8d0a-4bd4d005a2c9
+status: experimental
+description: >
+  Sysmon registry value set (13) under a Run / RunOnce key whose data starts a script host or a binary in AppData / Temp / Public.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection_key:
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+  selection_data:
+    Details|contains:
+      - 'powershell'
+      - 'mshta'
+      - 'wscript'
+      - 'cscript'
+      - 'rundll32'
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+  filter_installer:
+    # A WiX bundle resuming from its package cache after a reboot.
+    Details|contains: '\Package Cache\'
+    Details|endswith: '/burn.runonce'
+  filter_cleanup:
+    # A RunOnce entry that only deletes an installer's leftovers (OneDrive's
+    # "Uninstall <version>" removes its old version folder after a reboot).
+    Details|startswith:
+      - 'C:\Windows\system32\cmd.exe /q /c rmdir '
+      - 'C:\Windows\system32\cmd.exe /q /c del '
+  condition: selection_key and selection_data and not filter_installer and not filter_cleanup
+falsepositives:
+  - Per-user installers (Teams, Zoom, OneDrive) that live in AppData — tune
+level: medium

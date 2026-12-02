@@ -1,0 +1,25 @@
+title: AMSI Bypass in PowerShell Script Block
+title_tr: PowerShell betiğinde AMSI atlatma
+id: e8f12224-f410-5e7e-ab08-cd611f50d486
+status: experimental
+description: >
+  Script block (4104) tampering with the Antimalware Scan Interface so that subsequent malicious PowerShell is not scanned.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection:
+    ScriptBlockText|contains:
+      - 'AmsiUtils'
+      - 'amsiInitFailed'
+      - 'AmsiScanBuffer'
+      - 'amsiContext'
+  condition: selection
+falsepositives:
+  - Security research / red-team exercises
+level: high

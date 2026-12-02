@@ -1,0 +1,245 @@
+# DFIR Reporter — detection rule configuration.
+# All keys are optional; any omitted value falls back to the documented default.
+# Passed to `dfir-reporter analyze` via --detections-config (default: this file).
+
+tools:
+  # Directory containing the Eric Zimmerman tools (EvtxECmd.exe, PECmd.exe,
+  # AmcacheParser.exe) used by `analyze --collection` to convert raw collector
+  # output. The --ez-tools-dir CLI option takes precedence; if neither is set,
+  # the PATH is searched.
+  # ez_tools_dir: "C:\\Tools\\EZTools"
+
+brute_force:
+  threshold: 5          # failed logons (4625) for the same host+user within the window
+  window_minutes: 5     # the sliding window, in minutes
+  success_threshold: 3  # fewer failures suffice if FOLLOWED BY a success (4624)
+
+password_spray:
+  # ONE remote source failing (4625) against MANY distinct accounts on a host.
+  min_users: 5          # distinct target accounts within the window
+  window_minutes: 30
+
+distributed_brute_force:
+  # MANY remote sources failing (4625) against ONE account on a host.
+  min_sources: 5        # distinct remote sources within the window
+  window_minutes: 30
+
+ransomware:
+  # $MFT: files with the SAME uncommon extension written across directories.
+  min_files: 100        # distinct files inside the window
+  window_minutes: 15
+  min_dirs: 3           # ... spread over at least this many directories
+  note_min_dirs: 3      # ransom-note named files in at least this many directories
+
+network:
+  # Zeek conn.log: bytes sent from one internal host to ONE external address.
+  exfil_min_mb: 500
+  # Zeek dns.log: distinct long sub-domains of one parent domain per client.
+  dns_tunnel_min_unique: 150
+  # Security 5145: distinct paths on C$ / ADMIN$ one address reads within 10
+  # minutes before it is reported as bulk access (remote collection / copy).
+  share_bulk_min_files: 200
+
+srum:
+  # SrumECmd NetworkUsages: MB one program outside Windows / Program Files sent
+  # within 24 hours (browsers, OneDrive, Teams … excluded). Known transfer tools
+  # (rclone, MEGAsync, WinSCP …) are reported from a tenth of this.
+  exfil_min_mb: 500
+
+process_creation:
+  # Security 4688 (with command line) / Sysmon 1: a reconnaissance burst is at
+  # least this many DISTINCT commands (whoami, net group, nltest …) by one
+  # account on one host within the window.
+  discovery_window_minutes: 10
+  discovery_min_commands: 4
+
+tools_inventory:
+  # Remote-access software the organisation sanctions (name substrings such as
+  # teamviewer, anydesk, screenconnect). Listed tools are not reported; every
+  # other RMM found in Prefetch / process creation / SRUM / $MFT … is.
+  approved_remote_tools: []
+
+recycle_bin:
+  # RBCmd: this many files deleted inside the window is a mass deletion.
+  window_minutes: 10
+  min_files: 50
+
+intrusion_chain:
+  # Genuine findings on ONE host that cover at least min_tactics distinct ATT&CK
+  # tactics (initial access, execution, credential access, lateral movement,
+  # exfiltration ...) within window_hours are summarised as one storyline
+  # finding. min_tactics: 0 switches it off.
+  window_hours: 72
+  min_tactics: 3
+
+ot:
+  # OT / SCADA (Zeek modbus.log / dnp3.log): addresses of the HMI / engineering
+  # workstations that are EXPECTED to write to PLCs and RTUs. Writes from any
+  # other address are reported as HIGH. Empty: every writing master is
+  # reported (MEDIUM) for review.
+  engineering_hosts: []
+
+entra:
+  # Microsoft Entra ID sign-in log rules.
+  travel_window_hours: 4        # two successful sign-ins from different countries
+  mfa_fatigue_min_denials: 3    # denied MFA prompts for one account ...
+  mfa_fatigue_window_minutes: 60  # ... within this window
+
+rdp_logon:
+  # RDP (logon type 10) sources considered normal. Empty: a source outside the
+  # private ranges (RFC 1918, link-local) is unusual. Given: ONLY these are
+  # normal and every other source - internal addresses too - is reported, so
+  # list every jump host / admin subnet. Entries are IPs, CIDR ranges
+  # (10.10.0.0/16) or host names (case-insensitive; a short name also matches
+  # its FQDN). Placeholder sources (-, 0.0.0.0, loopback) are never reported.
+  trusted_sources: []
+
+working_hours:
+  start: 8              # interactive logons before `start` or at/after `end` are off-hours
+  end: 18
+  # Hours added to the UTC timestamp before applying start/end. `auto` = the
+  # analyst machine's own zone (Turkey: 3). Set a number when the organisation
+  # under investigation is in another zone; the finding names the zone used.
+  timezone_offset: auto
+
+account_changes:
+  window_minutes: 10    # max gap between 4720 (create) and 4728/4732/4756 (group add)
+
+powershell:
+  # Case-insensitive substrings flagged inside 4104 ScriptBlock text.
+  # Note: the launch flags are anchored (e.g. "-windowstyle hidden", not bare
+  # "hidden") to avoid false positives on benign paths/variables, and a keyword
+  # ending in a letter must end there ("-enc" does not match "-Encoding").
+  keywords:
+    - downloadstring
+    - invoke-expression
+    - frombase64string
+    - -enc
+    - -encodedcommand
+    - -windowstyle hidden
+    - -w hidden
+    - -executionpolicy bypass
+    - -ep bypass
+
+mft:
+  # Per-rule cap so a noisy $MFT cannot flood the report (extras are logged).
+  max_findings_per_rule: 50
+  # Timestomp: flag only when SI(0x10) Created predates FN(0x30) Created by at least
+  # this many days. SI<FN alone flags every copied/extracted file (toolkits, installers).
+  timestomp_min_delta_days: 30
+  # Analyst-supplied path substrings suppressed across ALL MFT rules. Use this to
+  # silence your own collection toolkit, e.g. (lowercase):
+  #   exclude_dirs: ['\desktop\kape\', '\tools\']
+  exclude_dirs: []
+  # Known forensic-tool / runtime substrings exempted from the timestomp and
+  # suspicious-location rules. Matched against the NORMALIZED full path AND file
+  # name (lowercase, slashes unified) so subfolders and / vs \ both match.
+  known_tool_patterns:
+    # Tool folders (path substrings; subfolders included):
+    - \kape\
+    - \modules\bin\
+    - \moduleresults\
+    - \targets\
+    - \recmd\plugins\
+    - \eztools\
+    - zimmerman
+    # File names:
+    - registryplugin.
+    - evtxecmd
+    - mftecmd
+    - pecmd
+    - recmd
+    - registryexplorer
+    - timelineexplorer
+    - appcompatcacheparser
+    - amcacheparser
+    - sbecmd
+    - jlecmd
+    - lecmd
+    - rbcmd
+    - wxtcmd
+    - bstrings
+    - hasher
+    - gkape
+    # Common runtime / compiler files:
+    - microsoft.
+    - system.
+    - .net
+    - vcruntime
+    - api-ms-win
+  executable_extensions: [.exe, .dll, .scr, .bat, .ps1, .vbs, .com, .cmd, .js, .jse, .wsf, .hta]
+  document_extensions: [.pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .txt, .jpg, .jpeg, .png, .gif, .rtf, .zip, .rar, .7z, .iso]
+  # Lowercase path substrings considered suspicious for executables. (ProgramData
+  # root is handled separately so legit ProgramData\<vendor>\ installs aren't flagged.)
+  suspicious_locations:
+    - \windows\temp\
+    - \temp\
+    - \appdata\local\temp\
+    - \users\public\
+    - \$recycle.bin\
+    - \perflogs\
+    - \windows\tasks\
+  # Critical system process names that must live under a system dir.
+  critical_processes: [svchost.exe, lsass.exe, services.exe, csrss.exe, winlogon.exe, wininit.exe, smss.exe, spoolsv.exe, conhost.exe, dllhost.exe, taskhostw.exe]
+  # Legit homes of critical system binaries (masquerade rule allow-list, incl. WinSxS).
+  system_dirs: [\windows\system32\, \windows\syswow64\, \windows\winsxs\]
+  # Broad OS/install trees (timestomp noise suppression; a file in a suspicious_location
+  # such as \windows\temp\ is still flagged).
+  trusted_dirs:
+    - \windows\
+    - \program files\
+    - \program files (x86)\
+    - \programdata\microsoft\
+
+# Benign-indicator classification — tell genuine threats apart from known-legitimate
+# OS/software behavior. A service/account matching these is downgraded to an
+# INFORMATIONAL observation ("reviewed — assessed as benign") instead of a finding,
+# BUT ONLY when it also appears in a normal context (expected system path). A
+# benign-named binary in an abnormal path (e.g. \temp\) stays a real finding because
+# malware can masquerade under a trusted name (MITRE T1036). All lists are extensible
+# and matched case-insensitively (slashes unified) against ServiceName/ImagePath or
+# the created account name.
+benign_indicators:
+  # Legitimate service names / binaries (substring match on ServiceName + ImagePath).
+  service_patterns:
+    - vboxservice
+    - virtualbox
+    - vboxwddm
+    - vmtools
+    - vmware
+    - edgeupdate
+    - elevation_service   # Microsoft Edge / Google Chrome elevation service
+    - microsoftedge
+    - windows defender
+    - windefend
+    - sense               # Microsoft Defender for Endpoint
+    - wdnissvc
+    - msmpeng
+    - googleupdate
+    - onedrive
+  # Built-in / system accounts (exact name match; "$"-suffixed machine accounts are
+  # always treated as machine accounts and need not be listed).
+  account_names:
+    - wdagutilityaccount
+    - defaultuser0
+    - defaultaccount
+    - guest
+    - wdagutility
+  # Expected (normal) install locations for legitimate service binaries.
+  expected_dirs:
+    - \system32\
+    - \syswow64\
+    - \winsxs\
+    - \program files\
+    - \program files (x86)\
+    - \programdata\microsoft\
+  # Abnormal locations: a benign-named binary found here is NOT auto-cleared.
+  suspicious_locations:
+    - \windows\temp\
+    - \temp\
+    - \appdata\local\temp\
+    - \users\public\
+    - \$recycle.bin\
+    - \perflogs\
+    - \windows\tasks\
+    - \downloads\

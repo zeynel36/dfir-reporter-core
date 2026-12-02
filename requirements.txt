@@ -1,0 +1,8 @@
+# Runtime dependencies for dfir-reporter.
+# Pinned with lower bounds; see pyproject.toml for the authoritative list.
+pandas>=2.0
+python-dateutil>=2.8
+PyYAML>=6.0
+click>=8.1
+rich>=13.0
+evtx>=0.8

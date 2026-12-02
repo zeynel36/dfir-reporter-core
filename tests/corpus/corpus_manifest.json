@@ -1,0 +1,35 @@
+{
+  "_comment": "Golden-corpus manifest. EVTX samples are NOT vendored (license: see SOURCES.md); fetch_corpus.py downloads them from the pinned commits and build_fixtures.ps1 converts them to EvtxECmd CSV under tests/corpus/fixtures/ (gitignored). Only derived metadata (expected.json) is committed. See MAPPING.md for the rule->sample rationale and the diagnosis of the rdp/account data gaps.",
+  "sources": {
+    "attack": {
+      "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+      "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+      "license": "GPL-3.0",
+      "raw_base": "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/"
+    },
+    "mitre": {
+      "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+      "commit": "474856008f037ccd42753f02a631b42690195829",
+      "license": "CC0-1.0",
+      "raw_base": "https://raw.githubusercontent.com/mdecrevoisier/EVTX-to-MITRE-Attack/474856008f037ccd42753f02a631b42690195829/"
+    }
+  },
+  "fixtures": [
+    {"id": "brute_local_4625", "rule": "brute_force", "source": "mitre", "path": "TA0006-Credential Access/T1110.xxx-Brut force/ID 4776,4625-AccountRestore local bruteforce.evtx"},
+    {"id": "brute_ssh_4625", "rule": "brute_force", "source": "mitre", "path": "TA0006-Credential Access/T1110.xxx-Brut force/ID4625-OpenSSH brutforce with valid users.evtx"},
+    {"id": "log_clear_1102", "rule": "log_clearing", "source": "attack", "path": "Defense Evasion/DE_1102_security_log_cleared.evtx"},
+    {"id": "log_clear_104", "rule": "log_clearing", "source": "attack", "path": "Defense Evasion/DE_104_system_log_cleared.evtx"},
+    {"id": "ps_scriptblock_4104", "rule": "powershell", "source": "attack", "path": "Credential Access/phish_windows_credentials_powershell_scriptblockLog_4104.evtx"},
+    {"id": "ps_download_4104", "rule": "powershell", "source": "mitre", "path": "TA0002-Execution/T1059.001-PowerShell/ID4103-4104-Payload download via PowerShell.evtx"},
+    {"id": "schtask_4698_4699", "rule": "scheduled_task", "source": "mitre", "path": "TA0002-Execution/T1053.005-Scheduled Task/ID4698-4699-Fast created & deleted task by ATexec (susp. arg.).evtx"},
+    {"id": "schtask_temp", "rule": "scheduled_task", "source": "attack", "path": "Execution/temp_scheduled_task_4698_4699.evtx"},
+    {"id": "svc_7045_tchopper", "rule": "service_install", "source": "mitre", "path": "TA0002-Execution/T1569.002-Service execution/ID7000,7009,7045-Payload deployed via service - Tchopper.evtx"},
+    {"id": "svc_remote_7045", "rule": "service_install", "source": "attack", "path": "Lateral Movement/LM_Remote_Service02_7045.evtx"},
+    {"id": "acct_admin_4720", "rule": "account_group", "source": "mitre", "path": "TA0003-Persistence/T1136-Create account/ID4720-Admin like user created.evtx"},
+    {"id": "acct_fortinet_4720", "rule": "account_group", "source": "mitre", "path": "EVTX_full_APT_attack_steps/ID4720,4698-Fortinet APT group abuse on Windows.evtx"},
+    {"id": "defender_atomic", "rule": "defender", "source": "attack", "path": "AutomatedTestingTools/WinDefender_Events_1117_1116_AtomicRedTeam.evtx"},
+    {"id": "acct_group_4732", "rule": "privileged_group_add", "source": "mitre", "path": "TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-User added to local admin groups.evtx"},
+    {"id": "share_5142", "rule": "file_share", "source": "mitre", "path": "TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5142- New file share created.evtx"},
+    {"id": "graceful_failure_empty", "rule": "_graceful_failure", "source": "mitre", "path": "Antivirus/ID1116-1117-Defender threat detected.evtx"}
+  ]
+}

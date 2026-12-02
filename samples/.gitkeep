@@ -1,0 +1,2 @@
+# Place artifact CSV files (EvtxECmd / MFTECmd / PECmd / RECmd / KAPE) here.
+# Contents are git-ignored so forensic data is never committed.

@@ -1,0 +1,2 @@
+ApplicationName,ProgramId,FileKeyLastWriteTimestamp,SHA1,IsOsComponent,FullPath,Name,FileExtension,LinkDate,ProductName,Size,Version,ProductVersion,LongPathHash,BinaryType,IsPeFile,Language,Description
+Unassociated,000aa1b2c3d4e5f6,2026-01-10 21:05:45,deadbeefdeadbeefdeadbeefdeadbeefdeadbeef,False,C:\Users\Public\evil.exe,evil.exe,.exe,2026-01-05 12:00:00,,20480,1.0.0.0,1.0.0.0,55667788,pe64_amd64,True,,

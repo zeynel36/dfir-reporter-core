@@ -1,0 +1,29 @@
+title: DNS Query for a Tunnelling or Remote-Access Relay Service
+title_tr: Tünel veya uzaktan erişim aktarma servisine DNS sorgusu
+id: f14fdafe-bbcc-570a-bb63-3c82adcc4277
+status: experimental
+description: >
+  Sysmon DNS query (22) for ngrok, Cloudflare quick tunnels, localhost.run and similar services that expose an internal host to the internet.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.command_and_control
+  - attack.t1572
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith:
+      - 'ngrok.io'
+      - 'ngrok-free.app'
+      - 'ngrok.app'
+      - 'trycloudflare.com'
+      - 'localhost.run'
+      - 'serveo.net'
+      - 'loca.lt'
+      - 'bore.pub'
+  condition: selection
+falsepositives:
+  - Developers testing webhooks with ngrok
+level: medium

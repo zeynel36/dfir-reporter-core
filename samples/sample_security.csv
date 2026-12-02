@@ -1,0 +1,12 @@
+RecordNumber,EventRecordId,TimeCreated,EventId,Level,Provider,Channel,Computer,UserId,MapDescription,UserName,RemoteHost,PayloadData1,PayloadData2,PayloadData3,PayloadData4,PayloadData5,PayloadData6,ExecutableInfo,SourceFile
+1,5001,2026-02-03 09:00:00.0000000,4625,Information,Microsoft-Windows-Security-Auditing,Security,WS02.acme.local,S-1-0-0,An account failed to log on,ACME\admin,198.51.100.23,LogonType: 3,,,,,,,Security.evtx
+2,5002,2026-02-03 09:00:20.0000000,4625,Information,Microsoft-Windows-Security-Auditing,Security,WS02.acme.local,S-1-0-0,An account failed to log on,ACME\admin,198.51.100.23,LogonType: 3,,,,,,,Security.evtx
+3,5003,2026-02-03 09:00:40.0000000,4625,Information,Microsoft-Windows-Security-Auditing,Security,WS02.acme.local,S-1-0-0,An account failed to log on,ACME\admin,198.51.100.23,LogonType: 3,,,,,,,Security.evtx
+4,5004,2026-02-03 09:01:00.0000000,4625,Information,Microsoft-Windows-Security-Auditing,Security,WS02.acme.local,S-1-0-0,An account failed to log on,ACME\admin,198.51.100.23,LogonType: 3,,,,,,,Security.evtx
+5,5005,2026-02-03 09:01:20.0000000,4625,Information,Microsoft-Windows-Security-Auditing,Security,WS02.acme.local,S-1-0-0,An account failed to log on,ACME\admin,198.51.100.23,LogonType: 3,,,,,,,Security.evtx
+6,5006,2026-02-03 09:01:40.0000000,4624,Information,Microsoft-Windows-Security-Auditing,Security,WS02.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1105,Successfully logged on,ACME\admin,198.51.100.23,LogonType: 3,,,,,,,Security.evtx
+7,5007,2026-02-03 09:01:45.0000000,4672,Information,Microsoft-Windows-Security-Auditing,Security,WS02.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1105,Special privileges assigned to new logon,ACME\admin,,,,,,,,,Security.evtx
+8,5008,2026-02-03 09:05:00.0000000,7045,Information,Service Control Manager,System,WS02.acme.local,,,,,ServiceName: BackdoorSvc,,,,,,C:\Windows\Temp\svc_backdoor.exe,System.evtx
+9,5009,2026-02-03 09:30:00.0000000,1102,Information,Microsoft-Windows-Eventlog,Security,WS02.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1105,The audit log was cleared,,,,,,,,,,Security.evtx
+10,5010,2026-02-03 08:30:00.0000000,4624,Information,Microsoft-Windows-Security-Auditing,Security,WS01.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1001,Successfully logged on,ACME\jdoe,,LogonType: 2,,,,,,,Security.evtx
+11,5011,2026-02-03 17:00:00.0000000,4634,Information,Microsoft-Windows-Security-Auditing,Security,WS01.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1001,An account was logged off,ACME\jdoe,,,,,,,,,Security.evtx

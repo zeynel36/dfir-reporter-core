@@ -1,0 +1,34 @@
+title: Remote-Access Software Installed as a Service
+title_tr: Uzaktan erişim yazılımı servis olarak kuruldu
+id: dbbe13ea-e4bb-5406-92fc-324b1b885f91
+status: experimental
+description: >
+  A service (7045) for AnyDesk, ScreenConnect, Atera, RustDesk, NetSupport, Splashtop or similar — attackers install these for persistent hands-on access.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.command_and_control
+  - attack.t1219
+  - attack.persistence
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  selection_tool:
+    ImagePath|contains:
+      - 'anydesk'
+      - 'screenconnect'
+      - 'connectwise'
+      - 'ateraagent'
+      - 'rustdesk'
+      - 'client32.exe'
+      - 'splashtop'
+      - 'meshagent'
+      - 'rutserv'
+  condition: selection and selection_tool
+falsepositives:
+  - The organisation's sanctioned remote-support tool
+level: medium

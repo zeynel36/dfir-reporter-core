@@ -1,0 +1,30 @@
+title: Executable or Script Dropped in a Startup Folder
+title_tr: Başlangıç klasörüne çalıştırılabilir dosya / betik bırakıldı
+id: 39069348-26cf-5319-b62e-f8d7a3c079f1
+status: experimental
+description: >
+  Sysmon file creation (11) in a Start Menu Startup folder: the file runs at every logon of the user (or of every user for the All Users folder).
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: '\Start Menu\Programs\Startup\'
+    TargetFilename|endswith:
+      - '.exe'
+      - '.lnk'
+      - '.bat'
+      - '.cmd'
+      - '.vbs'
+      - '.js'
+      - '.ps1'
+      - '.hta'
+  condition: selection
+falsepositives:
+  - Legitimate software adding its own startup shortcut during installation
+level: medium

@@ -1,0 +1,24 @@
+title: Security Event Log Cleared
+title_tr: Güvenlik olay günlüğü temizlendi
+id: a122ac13-daf8-4175-83a2-72c387be339d
+status: stable
+description: >
+  Detects clearing of the Windows Security event log (Event ID 1102), a common
+  anti-forensics action taken by attackers to cover their tracks.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: SigmaHQ community (adapted)
+date: 2023-01-10
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Legitimate administrative log rotation
+level: high

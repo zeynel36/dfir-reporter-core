@@ -1,0 +1,28 @@
+title: Suspicious PowerShell Execution Flags in ScriptBlock
+title_tr: ScriptBlock içinde şüpheli PowerShell çalıştırma bayrakları
+id: 4b9c2f6d-8e13-4a72-9d55-f1e2a3b4c5d6
+status: experimental
+description: >
+  Detects PowerShell ScriptBlock logging (Event ID 4104) containing execution
+  flags commonly used by attackers to bypass policy and hide windows.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: DFIR Reporter demo
+date: 2026-06-01
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection:
+    ScriptBlockText|contains:
+      - '-executionpolicy bypass'
+      - '-windowstyle hidden'
+      - 'downloadstring'
+      - 'frombase64string'
+  condition: selection
+falsepositives:
+  - Administrative automation scripts using the same flags
+level: high

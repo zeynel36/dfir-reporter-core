@@ -1,0 +1,41 @@
+title: Signed Windows Binary Opened a Network Connection
+title_tr: İmzalı Windows aracı ağ bağlantısı açtı
+id: 40b6cecc-2047-5b26-8f30-4bb9f67260f2
+status: experimental
+description: >
+  Sysmon network connection (3) by certutil, mshta, regsvr32, rundll32, bitsadmin or msiexec — binaries that rarely talk to the network unless used to fetch payloads.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.command_and_control
+  - attack.t1105
+  - attack.defense_evasion
+  - attack.t1218
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    Image|endswith:
+      - '\certutil.exe'
+      - '\mshta.exe'
+      - '\regsvr32.exe'
+      - '\rundll32.exe'
+      - '\bitsadmin.exe'
+      - '\msiexec.exe'
+  filter_msi_revocation:
+    # The Windows Installer service (SYSTEM) checking a package signature's
+    # revocation over plain HTTP (CRL / OCSP) — seen on every clean install.
+    Image|endswith: '\msiexec.exe'
+    # SYSTEM as localised Windows names it (EN/DE/TR, FR, ES/PT/IT, RU).
+    User|endswith:
+      - '\SYSTEM'
+      - '\SİSTEM'
+      - '\Système'
+      - '\Sistema'
+      - '\СИСТЕМА'
+    DestinationPort: '80'
+  condition: selection and not filter_msi_revocation
+falsepositives:
+  - certutil CRL / OCSP retrieval, msiexec installing from an internal share
+level: medium

@@ -1,0 +1,27 @@
+# DFIR Reporter — example configuration.
+# Copy this file to config/config.yaml and adjust for your case.
+# (config/config.yaml is git-ignored so case metadata stays local.)
+#
+# NOTE: config-file loading is NOT wired up yet. For now the `analyze` command
+# takes its settings from CLI flags only; this file documents the intended
+# shape for an upcoming milestone.
+
+case:
+  case_name: "IR-2026-0001"
+  analyst: "Jane Analyst"
+  organization: "Acme CSIRT"
+
+# All timestamps are normalized to UTC internally; this is informational only.
+timezone: "UTC"
+
+input:
+  # Directory containing CSV output from EvtxECmd / MFTECmd / PECmd / RECmd / KAPE.
+  artifacts_dir: "./samples"
+
+output:
+  directory: "./output"
+  report_filename: "incident_report.docx"
+
+detections:
+  enabled: true
+  # Per-rule toggles will be added here as detection modules land.

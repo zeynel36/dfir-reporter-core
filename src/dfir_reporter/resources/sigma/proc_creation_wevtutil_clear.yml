@@ -1,0 +1,25 @@
+title: Event Log Cleared with wevtutil
+title_tr: Olay günlüğü wevtutil ile temizlendi
+id: 940480f1-b884-5391-8f39-7956115ad373
+status: experimental
+description: >
+  wevtutil cl / clear-log empties an event log from the command line to remove traces of an intrusion.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_tool:
+    Image|endswith: '\wevtutil.exe'
+  selection_clear:
+    CommandLine|contains:
+      - ' cl '
+      - ' clear-log '
+  condition: selection_tool and selection_clear
+falsepositives:
+  - Lab / image-preparation scripts that reset event logs
+level: high

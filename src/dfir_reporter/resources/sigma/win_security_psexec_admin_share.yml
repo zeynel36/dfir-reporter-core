@@ -1,0 +1,25 @@
+title: Service Binary Written via ADMIN$ Share (PsExec-style)
+title_tr: ADMIN$ paylaşımı üzerinden servis dosyası yazıldı (PsExec benzeri)
+id: 34985d0e-d9d2-5655-bcdf-baeea61e0826
+status: experimental
+description: >
+  Detailed file-share access (5145) to ADMIN$ for PSEXESVC or another executable: remote service-based execution such as PsExec, Impacket or Cobalt Strike jump.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.lateral_movement
+  - attack.t1021.002
+  - attack.execution
+  - attack.t1569.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+    ShareName|endswith: 'ADMIN$'
+    RelativeTargetName|endswith: '.exe'
+  condition: selection
+falsepositives:
+  - Software deployment tools that push installers over ADMIN$
+level: medium

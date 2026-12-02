@@ -1,0 +1,27 @@
+title: Directory Replication Requested by a Non-DC Account (DCSync)
+title_tr: Etki alanı denetleyicisi olmayan hesaptan dizin çoğaltma isteği (DCSync)
+id: dc98d38b-a305-5a81-abe0-edcb37320f32
+status: experimental
+description: >
+  An object operation (4662) with the directory-replication extended rights (DS-Replication-Get-Changes / -All) by a user account. Only domain controllers replicate; a user doing it is dumping every password hash (Mimikatz lsadump::dcsync).
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.credential_access
+  - attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    Properties|contains:
+      - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+      - '89e95b76-444d-4c62-991a-0facbeda640c'
+  filter_dc:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_dc
+falsepositives:
+  - Azure AD Connect / Entra Connect sync account (MSOL_*) — allow-list it
+level: high

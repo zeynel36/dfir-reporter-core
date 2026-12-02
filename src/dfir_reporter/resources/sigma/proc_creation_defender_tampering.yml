@@ -1,0 +1,31 @@
+title: Microsoft Defender Settings Changed from the Command Line
+title_tr: Microsoft Defender ayarları komut satırından değiştirildi
+id: 0ce7785e-50d2-5e20-ab8c-473873190c86
+status: experimental
+description: >
+  Set-MpPreference / Add-MpPreference used to switch off real-time protection or to add exclusions — a standard step before dropping tools or ransomware.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_cmdlet:
+    CommandLine|contains:
+      - 'Set-MpPreference'
+      - 'Add-MpPreference'
+  selection_change:
+    CommandLine|contains:
+      - 'DisableRealtimeMonitoring'
+      - 'DisableBehaviorMonitoring'
+      - 'DisableIOAVProtection'
+      - 'ExclusionPath'
+      - 'ExclusionProcess'
+      - 'ExclusionExtension'
+  condition: selection_cmdlet and selection_change
+falsepositives:
+  - Administrators configuring scanner exclusions for a known application
+level: high

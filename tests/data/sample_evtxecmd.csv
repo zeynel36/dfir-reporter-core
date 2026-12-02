@@ -1,0 +1,9 @@
+RecordNumber,EventRecordId,TimeCreated,EventId,Level,Provider,Channel,Computer,UserId,MapDescription,UserName,RemoteHost,PayloadData1,PayloadData2,PayloadData3,PayloadData4,PayloadData5,PayloadData6,ExecutableInfo,SourceFile
+1,1001,2026-01-10 08:15:30.1234567,4624,Information,Microsoft-Windows-Security-Auditing,Security,WS01.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1001,Successfully logged on,ACME\jdoe,10.0.0.5,LogonType: 3,,,,,,,Security.evtx
+2,1002,2026-01-10 08:16:05.0000000,4625,Information,Microsoft-Windows-Security-Auditing,Security,WS01.acme.local,S-1-0-0,An account failed to log on,ACME\admin,10.0.0.9,LogonType: 3,,,,,,,Security.evtx
+3,1003,2026-01-10 09:00:00.0000000,1102,Information,Microsoft-Windows-Eventlog,Security,WS01.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1001,The audit log was cleared,,,,,,,,,,Security.evtx
+4,1004,2026-01-10 10:30:00.0000000,7045,Information,Service Control Manager,System,WS01.acme.local,,,,,ServiceName: EvilSvc,,,,,,C:\Windows\Temp\evil.exe,System.evtx
+5,1005,2026-01-10 11:00:00.0000000,4688,Information,Microsoft-Windows-Security-Auditing,Security,WS01.acme.local,S-1-5-18,A new process has been created,ACME\jdoe,,,,,,,,C:\Windows\System32\cmd.exe,Security.evtx
+6,1006,2026-01-10 11:05:00.0000000,5379,Information,Microsoft-Windows-Security-Auditing,Security,WS01.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1001,Credential Manager credentials were read,ACME\jdoe,,,,,,,,,Security.evtx
+7,1007,not-a-date,4624,Information,Microsoft-Windows-Security-Auditing,Security,WS01.acme.local,S-1-5-21-1111111111-2222222222-3333333333-1001,Successfully logged on,ACME\jdoe,10.0.0.5,LogonType: 2,,,,,,,Security.evtx
+8,1008,2026-01-10 12:00:00.0000000,4624,Information,Microsoft-Windows-Security-Auditing,Security,WS01.acme.local,S-1-5-21-1111111111-2222222222-3333333333-2002,Successfully logged on,ACME\rdpuser,203.0.113.7,LogonType: 10,,,,,,,Security.evtx

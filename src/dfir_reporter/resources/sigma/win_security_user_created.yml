@@ -1,0 +1,35 @@
+title: Local User Account Created
+title_tr: Yerel kullanıcı hesabı oluşturuldu
+id: 6c1f2e3d-4b5a-6978-8c9d-0e1f2a3b4c5d
+status: stable
+description: >
+  Detects creation of a local user account (Event ID 4720). Account creation on
+  workstations outside of provisioning windows warrants review.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: SigmaHQ community (adapted)
+date: 2023-05-22
+tags:
+  - attack.persistence
+  - attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  filter_machine:
+    TargetUserName|endswith: '$'
+  filter_ad_install:
+    # Active Directory installation creating its own accounts (krbtgt …) as
+    # ANONYMOUS LOGON; no person can act under that identity.
+    SubjectUserSid: 'S-1-5-7'
+  filter_builtin:
+    # Windows creating its own built-in WDAGUtilityAccount at install: the
+    # reserved RID 504, which no later account can be given.
+    SubjectUserSid: 'S-1-5-18'
+    TargetSid|endswith: '-504'
+  condition: selection and not filter_machine and not filter_ad_install and not filter_builtin
+falsepositives:
+  - Helpdesk / IT provisioning of new accounts
+level: medium

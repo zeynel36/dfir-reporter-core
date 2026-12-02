@@ -1,0 +1,16 @@
+# Örnek triage kararları: <karar>,<başlıkta geçen ifade>[,yorum]
+# Karar: confirmed | likely | needs_review | false_positive | excluded
+confirmed,Mimikatz,Komut satırı ve süreç yolu kimlik bilgisi dökümüyle uyumlu
+confirmed,gelen kutusu kuralı,Kural dış adrese iletiyor ve RSS klasörüne taşıyor; kullanıcı tanımadığını teyit etti
+confirmed,yönlendirme tanımlandı,Dış adrese yönlendirme kullanıcı tarafından yapılmadı
+confirmed,M365'e olası password spraying
+confirmed,Entra ID'ye olası password spraying
+confirmed,MFA yorgunluğu,Kullanıcı bildirimi yanlışlıkla onayladığını belirtti
+confirmed,olay günlüğü temizlendi
+likely,Şüpheli konumdan program yürütme,Dosya örneği elde edilemedi; yürütme kanıtı mevcut
+likely,OAuth uygulamasına izin,Uygulama yayıncısı doğrulanamadı
+confirmed,güvenlik bilgisi değişikliği
+confirmed,farklı ülkelerden giriş,Kullanıcı Amsterdam'da değildi
+confirmed,eski kimlik doğrulama
+false_positive,RDP oturumu,BT ekibinin onaylı uzaktan bakım oturumu
+likely,servis kurulumu

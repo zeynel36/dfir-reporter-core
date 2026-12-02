@@ -1,0 +1,26 @@
+title: Kerberos Service Ticket Requested with RC4 (Kerberoasting)
+title_tr: RC4 şifreli Kerberos servis bileti istendi (Kerberoasting)
+id: 06afb570-5b85-58f4-809b-3b32cb19d175
+status: experimental
+description: >
+  A service ticket (4769) encrypted with RC4-HMAC for a user service account. Modern domains use AES; RC4 requests are the signature of Kerberoasting tools that crack the ticket offline to recover the service account password.
+author: DFIR Reporter
+date: 2026-10-31
+tags:
+  - attack.credential_access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+  filter_machine:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: krbtgt
+  condition: selection and not filter_machine and not filter_krbtgt
+falsepositives:
+  - Legacy applications or trusts that still require RC4
+level: medium

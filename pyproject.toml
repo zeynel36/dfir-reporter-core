@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]  # 77: SPDX licence expressions
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dfir-reporter"
+version = "0.12.1"
+description = "Local-first DFIR toolkit that merges Eric Zimmerman / KAPE CSV output into a unified timeline and generates incident-response reports."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+keywords = ["dfir", "forensics", "incident-response", "timeline", "kape", "eric-zimmerman"]
+authors = [{ name = "DFIR Reporter contributors" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "pandas>=2.0",
+    "python-dateutil>=2.8",
+    "PyYAML>=6.0",
+    "click>=8.1",
+    "rich>=13.0",
+    # 13.0 fixes the image-decoder CVEs 12.x carried (pip-audit, 2026-11-05).
+    # Raw .evtx reading without EvtxECmd (Rust core, MIT / Apache-2.0).
+    "evtx>=0.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    # Pinned to the lock file: newer ruff releases enable rules this code base
+    # was never linted against (CI installs the latest otherwise).
+    "ruff==0.15.17",
+    # Known-vulnerability scan of the installed dependencies (CI "audit" job).
+    "pip-audit>=2.7",
+    # Type-check ratchet (scripts/mypy_ratchet.py): pinned so the baseline
+    # counts mean the same on every machine.
+    "mypy==2.4.1",
+]
+
+[project.scripts]
+dfir-reporter = "dfir_reporter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dfir_reporter = ["py.typed"]
+# Bundled, CWD-independent defaults resolved by dfir_reporter.resources: the
+# detection thresholds and the shipped Sigma ruleset MUST ship in the wheel so a
+# GUI/CLI run from any folder loads the real config + rules (see resources/).
+# app_icon.ico is the window/taskbar/installer icon (see default_app_icon()).
+"dfir_reporter.resources" = ["detections.yaml", "sigma/*.yml", "app_icon.ico"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# perf tests are opt-in (pytest -m perf); a later -m on the command line overrides this.
+addopts = "-m \"not perf\""
+# An intermittent full-suite hang was seen in the GUI tests (not reproducible in
+# isolation): dump every thread's stack if a single test runs > 5 min.
+faulthandler_timeout = 300
+markers = [
+    "corpus: golden-corpus regression tests over real EVTX fixtures (require the local fixtures produced by tests/corpus/build_fixtures.ps1; skipped when absent).",
+    "perf: perf-harness smoke over the synthetic load generator (opt-in: pytest -m perf; excluded from the default run via addopts).",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# Defaults (E4/E7/E9/F) plus the bug-finding sets the code base is clean on:
+# bugbear, naive datetimes (a forensic timeline must stay UTC-aware), pylint
+# errors, and blind excepts (every intentional one carries a noqa with its reason).
+select = ["E4", "E7", "E9", "F", "B", "DTZ", "PLE", "BLE"]
+# B905: zip(strict=) everywhere is noise for same-length pairs built in place;
+# B008: Qt defaults such as QModelIndex() in signatures are the Qt idiom.
+ignore = ["B905", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests build naive stamps on purpose (parser input, the aware-only guard).
+"tests/*" = ["DTZ"]

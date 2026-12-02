@@ -1,0 +1,3 @@
+Şirkete ait e-posta hesaplarına yetkisiz erişim sağlanmış mıdır?
+Yetkisiz erişim sağlanmışsa bu erişim hangi tarih aralığında ve hangi yöntemle gerçekleşmiştir?
+E-postaların üçüncü kişilere iletildiğine dair teknik bulgu var mıdır?
