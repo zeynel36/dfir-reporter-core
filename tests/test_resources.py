@@ -126,7 +126,7 @@ def test_wheel_packages_the_bundled_resources() -> None:
 def test_default_app_icon_resolves_a_multi_size_ico(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     icon = default_app_icon()
     assert icon is not None and icon.is_file() and icon.suffix == ".ico"
-    from PIL import Image
+    Image = pytest.importorskip("PIL.Image")  # Pillow is a Pro (report) dependency
 
     with Image.open(icon) as img:
         assert img.format == "ICO"
